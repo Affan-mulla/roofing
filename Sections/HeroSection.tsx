@@ -28,7 +28,14 @@ export default function Hero() {
       {/* --- HEADER --- */}
       <header className=" w-full absolute flex justify-center z-30 top-4 md:top-0 px-4">
         <div className="w-full max-w-5xl bg-white h-14 rounded-sm md:rounded-b-lg md:rounded-t-none flex items-center justify-between md:px-10 px-6 relative">
-          <div className="text-[22px] font-bold tracking-tight">
+          <div className="text-[22px] font-bold tracking-tight flex items-center">
+            <Image
+              src="/rooflogo.png"
+              alt="Roofline Logo"
+              width={42}
+              height={42}
+              className="rounded bg-white"
+            />
             Roofline<span className="text-[10px] align-top ml-0.5">TM</span>
           </div>
 
