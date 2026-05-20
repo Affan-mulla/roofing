@@ -47,34 +47,6 @@ const STEPS: Step[] = [
   },
 ];
 
-// ─── Animation variants ────────────────────────────────────────────────────────
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.15 },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const imageReveal = {
-  hidden: { opacity: 0, scale: 0.95, y: 20 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.05 },
-  },
-};
-
 // ─── Sub-components ────────────────────────────────────────────────────────────
 
 function GridIcon() {
@@ -136,8 +108,10 @@ interface StepItemProps {
 function StepItem({ step, isOpen, onToggle, index }: StepItemProps) {
   return (
     <motion.div
-      variants={fadeUp}
-      custom={index}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.55, ease: "easeOut", delay: index * 0.05 }}
       layout
       onClick={onToggle}
       className={`
@@ -146,7 +120,6 @@ function StepItem({ step, isOpen, onToggle, index }: StepItemProps) {
         ${isOpen ? "bg-[#ececea] border-transparent" : "bg-neutral-100 border-[#ddd] hover:border-[#bbb]"}
       `}
       whileHover={{ scale: 1.008 }}
-      transition={{ type: "spring", stiffness: 420, damping: 32 }}
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-3 px-[18px] py-6">
@@ -176,7 +149,7 @@ function StepItem({ step, isOpen, onToggle, index }: StepItemProps) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
           >
             <p className="text-[13.5px] leading-relaxed text-[#555] px-[18px] pb-[18px] pl-[54px]">
               {step.description}
@@ -198,19 +171,16 @@ export default function RoofingProcess() {
 
   return (
     <section className=" flex items-center w-full mx-auto justify-center  px-2 my-12">
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.25 }}
-        className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr] gap-8 lg:gap-10 max-w-6xl mx-auto w-full items-start"
-      >
+      <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-[1fr_auto_1fr] gap-8 lg:gap-10 max-w-6xl mx-auto w-full items-start">
         {/* ── LEFT ── */}
         <div className="flex flex-col gap-8 justify-between h-full">
           <div className="flex flex-col gap-6">
             {/* Label */}
             <motion.div
-              variants={fadeUp}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, ease: "easeOut" }}
               className="flex items-center gap-2 text-[#111]"
             >
               <GridIcon />
@@ -221,7 +191,10 @@ export default function RoofingProcess() {
 
             {/* Heading */}
             <motion.h1
-              variants={fadeUp}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, ease: "easeOut", delay: 0.05 }}
               className="text-[clamp(38px,5vw,58px)]  leading-[1.04] tracking-[-0.02em] text-[#111] m-0"
             >
               Roofing
@@ -232,7 +205,10 @@ export default function RoofingProcess() {
 
           {/* Testimonial card */}
           <motion.div
-            variants={fadeUp}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, ease: "easeOut", delay: 0.1 }}
             className="bg-[#ececea] rounded-[18px] p-6 max-w-[350px]"
           >
             {/* Phone row */}
@@ -257,7 +233,10 @@ export default function RoofingProcess() {
 
         {/* ── CENTER — IMAGE ── */}
         <motion.div
-          variants={imageReveal}
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: "easeOut", delay: 0.05 }}
           className="relative w-[clamp(300px,26vw,340px)] aspect-3/4 rounded-lg overflow-hidden  mx-auto lg:mx-0 shrink-0"
         >
           {/* Gradient overlay */}
@@ -287,7 +266,7 @@ export default function RoofingProcess() {
             />
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

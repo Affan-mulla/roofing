@@ -58,32 +58,18 @@ const services = [
   },
 ];
 
-const sectionVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 const RoofingServices = () => {
   return (
-    <motion.section
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      className="bg-black py-10 md:py-28 rounded-2xl w-full"
-    >
+    <section className="bg-black py-10 md:py-28 rounded-2xl w-full">
       <div className="mx-auto max-w-6xl px-2">
         {/* heading */}
-        <motion.div variants={fadeUp} className="mb-8 sm:mb-14 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="mb-8 sm:mb-14 text-center"
+        >
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-[-0.04em] text-white">
             Expert roofing services
           </h2>
@@ -98,7 +84,10 @@ const RoofingServices = () => {
               <motion.div
                 key={index}
                 className="group overflow-hidden p-2 rounded-[26px] border border-white/10 bg-[#f3f3f3] transition-all duration-300 hover:-translate-y-1 w-full"
-                variants={fadeUp} 
+                initial={{ opacity: 0, y: 22 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.55, ease: "easeOut", delay: index * 0.06 }}
               >
                 {/* image */}
                 <div className="relative h-[350px] overflow-hidden rounded-lg">
@@ -137,7 +126,13 @@ const RoofingServices = () => {
         </div>
 
         {/* CTA */}
-        <motion.div variants={fadeUp} className="mt-10 sm:mt-14 flex justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="mt-10 sm:mt-14 flex justify-center"
+        >
           <div className="flex w-full max-w-[520px] flex-col items-center justify-between gap-2 rounded-2xl border border-neutral-400/40 bg-linear-to-r from-[#1a0000] via-[#ff1d1d] to-[#ff9b42] sm:flex-row p-4">
             <div className="flex items-center gap-3 text-white">
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/20">
@@ -153,7 +148,7 @@ const RoofingServices = () => {
           </div>
         </motion.div>
       </div>
-    </motion.section>
+    </section>
   );
 };
 

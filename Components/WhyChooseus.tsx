@@ -62,23 +62,6 @@ const AVATARS: { src: string; cls: string }[] = [
 ];
 
 
-// ─── Animation variants ───────────────────────────────────────────────────────
-
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
-
-const tileIn = {
-  hidden: { opacity: 0, y: 20, scale: 0.975 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 // ─── Component ────────────────────────────────────────────────────────────────
 
 export default function WhyChooseUs() {
@@ -89,7 +72,7 @@ export default function WhyChooseUs() {
         initial={{ opacity: 0, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.55, ease: "easeOut" }}
         className="text-center text-[clamp(32px,5vw,54px)] tracking-[-0.025em] text-[#111] mb-10"
       >
         Why choose us
@@ -101,11 +84,7 @@ export default function WhyChooseUs() {
         lg: two columns  →  [left-2-col-block]  [right-tall-col]
         ═══════════════════════════════════════════════════════════════
       */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.25 }}
+      <div
         className="
           grid max-w-[1100px] mx-auto gap-4
           grid-cols-1
@@ -125,7 +104,10 @@ export default function WhyChooseUs() {
           <div className="grid  gap-4 grid-cols-1 md:grid-cols-2">
             {/* ── TILE 01 — Quality materials ── */}
             <motion.div
-              variants={tileIn}
+              initial={{ opacity: 0, y: 20, scale: 0.975 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.52, ease: "easeOut" }}
               className="
               bg-[#f2f2f0] rounded-[22px] md:p-9 p-6
               flex flex-col justify-between
@@ -157,7 +139,10 @@ export default function WhyChooseUs() {
 
             {/* ── TILE 02 — Team + floating avatars ── */}
             <motion.div
-              variants={tileIn}
+              initial={{ opacity: 0, y: 20, scale: 0.975 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.52, ease: "easeOut", delay: 0.05 }}
               className="relative rounded-[22px] overflow-hidden 
               min-h-[clamp(260px,20vw,300px)] h-full"
             >
@@ -190,7 +175,7 @@ export default function WhyChooseUs() {
                   transition={{
                     delay: 0.3 + i * 0.07,
                     duration: 0.42,
-                    ease: [0.22, 1, 0.36, 1],
+                    ease: "easeOut",
                   }}
                   className={`absolute ${av.cls} rounded-full border-[2.5px] border-white overflow-hidden z-[3]`}
                 >
@@ -208,7 +193,10 @@ export default function WhyChooseUs() {
           <div className="grid md:grid-cols-5 grid-cols-1 gap-4">
             {/* ── TILE 03 — Dark stats ── */}
             <motion.div
-              variants={tileIn}
+              initial={{ opacity: 0, y: 20, scale: 0.975 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.52, ease: "easeOut" }}
               className="
               bg-[#111] rounded-[22px] md:p-9 px-8 py-8 
               flex flex-col justify-between
@@ -232,7 +220,10 @@ export default function WhyChooseUs() {
 
             {/* ── TILE 04 — Testimonial ── */}
             <motion.div
-              variants={tileIn}
+              initial={{ opacity: 0, y: 20, scale: 0.975 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.52, ease: "easeOut", delay: 0.05 }}
               className="
               bg-[#f2f2f0] rounded-[22px] p-6
               flex flex-col justify-between
@@ -294,7 +285,10 @@ export default function WhyChooseUs() {
           ═══════════════════════════════════════
         */}
         <motion.div
-          variants={tileIn}
+          initial={{ opacity: 0, y: 20, scale: 0.975 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.52, ease: "easeOut", delay: 0.08 }}
           className="relative rounded-[22px] overflow-hidden min-h-[480px] lg:min-h-0"
         >
           {/* Inspector photo */}
@@ -362,7 +356,7 @@ export default function WhyChooseUs() {
           </div>
         </motion.div>
         {/* ── END RIGHT BLOCK ── */}
-      </motion.div>
+      </div>
     </section>
   );
 }
